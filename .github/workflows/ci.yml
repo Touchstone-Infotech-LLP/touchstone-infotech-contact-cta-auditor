@@ -1,0 +1,17 @@
+name: LeadGuard checks
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  standalone:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: PHP syntax checks
+        run: find leadguard-website-contact-cta-auditor -name '*.php' -print0 | xargs -0 -n1 php -l
+      - name: JavaScript syntax
+        run: node --check leadguard-website-contact-cta-auditor/assets/admin.js
+      - name: Rule regression tests
+        run: php tests/scanner-test.php
+      - name: SQL predicate tests
+        run: python3 tests/sql-filter-test.py
