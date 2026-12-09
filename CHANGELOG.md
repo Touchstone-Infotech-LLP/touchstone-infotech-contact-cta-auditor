@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.0.5
+- Update compatibility metadata for WordPress 7.2; no functional changes.
+
 ## 1.0.4
 - Rename the plugin, slug and translation domain for directory review.
 - Retain the existing scanner, settings, reports and security controls.

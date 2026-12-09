@@ -3,8 +3,8 @@ Contributors: touchstone6788
 Tags: contact links, whatsapp, website audit, broken links, call to action
 Requires at least: 6.5
 Requires PHP: 7.4
-Tested up to: 7.1
-Stable tag: 1.0.4
+Tested up to: 7.2
+Stable tag: 1.0.5
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -79,6 +79,9 @@ For safety and resource control, the scanner checks only a bounded number of sam
 Use the WordPress.org support forum after publication, or email support@touchstoneinfotech.com.
 
 == Changelog ==
+
+= 1.0.5 =
+* Update the WordPress compatibility declaration for the 7.2 release; no functional changes.
 
 = 1.0.4 =
 * Rename the plugin and translation domain to the Touchstone Infotech brand for directory review.

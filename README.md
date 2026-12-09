@@ -2,7 +2,7 @@
 
 A free, lightweight WordPress plugin by [Touchstone Infotech](https://www.touchstoneinfotech.com/) for auditing publicly rendered contact and call-to-action links.
 
-**Version 1.0.4 — renamed submission candidate; WordPress.org approval pending.**
+**Version 1.0.5 — compatibility metadata submission candidate; WordPress.org approval pending.**
 
 ## Features
 
@@ -17,7 +17,7 @@ A free, lightweight WordPress plugin by [Touchstone Infotech](https://www.touchs
 Requires WordPress 6.5+ and PHP 7.4+. Package only the `touchstone-infotech-contact-cta-auditor/` directory as a ZIP and upload it via Plugins > Add New > Upload Plugin. Activate, configure approved contact details and run a scan. Back up before upgrades. Finish active scans and deactivate the prior-name plugin before activating this one. Do not uninstall the old copy while retaining shared scan data; both versions use the same internal storage and hooks.
 
 ```sh
-zip -r touchstone-infotech-contact-cta-auditor-1.0.4.zip touchstone-infotech-contact-cta-auditor/
+zip -r touchstone-infotech-contact-cta-auditor-1.0.5.zip touchstone-infotech-contact-cta-auditor/
 ```
 
 The directory readme contains full installation, privacy and FAQ details. See [the plugin readme](touchstone-infotech-contact-cta-auditor/readme.txt).
