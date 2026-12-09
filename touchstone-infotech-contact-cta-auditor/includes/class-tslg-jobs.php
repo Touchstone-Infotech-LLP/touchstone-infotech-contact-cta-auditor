@@ -23,10 +23,10 @@ final class TSLG_Jobs {
         return ! empty( $started['alerts'] ) && ! empty( $current['alerts'] ) && ( 'every' === ( $current['report_frequency'] ?? 'new' ) || $stats['new_count'] > 0 );
     }
     public static function report_body( $stats, $url ) {
-        $score = $stats['complete'] ? round( 100 * $stats['clean'] / $stats['complete'] ) . '%' : __( 'Not available', 'leadguard-website-contact-cta-auditor' );
+        $score = $stats['complete'] ? round( 100 * $stats['clean'] / $stats['complete'] ) . '%' : __( 'Not available', 'touchstone-infotech-contact-cta-auditor' );
         return sprintf(
             /* translators: %1$d: attempted pages, %2$d: fully scanned pages, %3$d: incomplete pages, %4$s: health score, %5$d: critical findings, %6$d: warnings, %7$d: new findings, %8$d: unverified CTA targets, %9$s: report URL. */
-            __( "LeadGuard website audit report\n\nPages attempted: %1\$d\nFully scanned: %2\$d\nIncomplete or unavailable: %3\$d\nContact health: %4\$s\nCritical findings: %5\$d\nWarnings: %6\$d\nNew critical or warning findings: %7\$d\nUnverified CTA targets: %8\$d\n\nView the full report (administrator login required): %9\$s", 'leadguard-website-contact-cta-auditor' ),
+            __( "Contact & CTA Auditor website audit report\n\nPages attempted: %1\$d\nFully scanned: %2\$d\nIncomplete or unavailable: %3\$d\nContact health: %4\$s\nCritical findings: %5\$d\nWarnings: %6\$d\nNew critical or warning findings: %7\$d\nUnverified CTA targets: %8\$d\n\nView the full report (administrator login required): %9\$s", 'touchstone-infotech-contact-cta-auditor' ),
             $stats['scanned'], $stats['complete'], $stats['scanned'] - $stats['complete'], $score, $stats['critical'], $stats['warnings'], $stats['new_count'], $stats['unchecked'], $url );
     }
     public static function send_report( $recipients, $subject, $body ) {
@@ -38,7 +38,7 @@ final class TSLG_Jobs {
         return $accepted === count( $recipients ) ? 'accepted' : ( $accepted ? 'partial' : 'failed' );
     }
     public static function activate( $network = false ) {
-        if ( $network && is_multisite() ) { wp_die( esc_html__( 'Activate LeadGuard separately on each site, not network-wide.', 'leadguard-website-contact-cta-auditor' ) ); }
+        if ( $network && is_multisite() ) { wp_die( esc_html__( 'Activate Contact & CTA Auditor separately on each site, not network-wide.', 'touchstone-infotech-contact-cta-auditor' ) ); }
         global $wpdb; list( $runs, $pages ) = self::tables(); $charset = $wpdb->get_charset_collate();
         require_once ABSPATH . 'wp-admin/includes/upgrade.php';
         dbDelta( "CREATE TABLE $runs (
@@ -191,8 +191,8 @@ final class TSLG_Jobs {
         // Use the current recipients, not a historical copy of addresses saved at scan start.
         $current = self::config();
         if ( self::should_report( $config, $current, $stats ) ) {
-            $body = self::report_body( $stats, admin_url( 'admin.php?page=leadguard-website-contact-cta-auditor&run=' . absint( $run['id'] ) ) );
-            $notice = self::send_report( self::recipients( $current, get_option( 'admin_email' ) ), __( 'LeadGuard: website audit report', 'leadguard-website-contact-cta-auditor' ), $body );
+            $body = self::report_body( $stats, admin_url( 'admin.php?page=touchstone-infotech-contact-cta-auditor&run=' . absint( $run['id'] ) ) );
+            $notice = self::send_report( self::recipients( $current, get_option( 'admin_email' ) ), __( 'Contact & CTA Auditor: website audit report', 'touchstone-infotech-contact-cta-auditor' ), $body );
         }
         // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching -- Plugin-owned scan tables; live worker state must not be served from stale object cache.
         $wpdb->update( $runs, array( 'notice'=>$notice ), array( 'id'=>$run['id'] ) ); self::prune();

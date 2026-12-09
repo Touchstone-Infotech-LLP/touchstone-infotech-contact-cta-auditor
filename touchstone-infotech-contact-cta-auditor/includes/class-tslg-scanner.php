@@ -65,9 +65,9 @@ final class TSLG_Scanner {
         $approved = $settings[ $kind ] ?? array();
         foreach ( $values as $value ) {
             if ( '' === $value ) {
-                $valid = false; $issues[] = self::issue( 'invalid_' . $kind, 'critical', __( 'Invalid contact link format', 'leadguard-website-contact-cta-auditor' ), $kind . ': ' . self::display_url( $href ) );
+                $valid = false; $issues[] = self::issue( 'invalid_' . $kind, 'critical', __( 'Invalid contact link format', 'touchstone-infotech-contact-cta-auditor' ), $kind . ': ' . self::display_url( $href ) );
             } elseif ( $approved && ! in_array( $value, $approved, true ) ) {
-                $issues[] = self::issue( 'unapproved_' . $kind, 'warning', __( 'Contact detail not on approved list', 'leadguard-website-contact-cta-auditor' ), $value );
+                $issues[] = self::issue( 'unapproved_' . $kind, 'warning', __( 'Contact detail not on approved list', 'touchstone-infotech-contact-cta-auditor' ), $value );
             }
         }
         return array( 'kind' => $kind, 'valid' => $valid, 'issues' => $issues );
@@ -120,7 +120,7 @@ final class TSLG_Scanner {
             ++$ctas;
             if ( '' === $href || '#' === $href || preg_match( '/^javascript:\s*(?:void\s*\(\s*0\s*\)|;?)\s*;?$/i', $href ) ) {
                 // Popups and JS handlers may intentionally use placeholders.
-                self::push( $issues, self::issue( 'placeholder_cta', 'warning', __( 'CTA has a placeholder target; verify manually', 'leadguard-website-contact-cta-auditor' ), substr( $link['label'], 0, 100 ) ) ); continue;
+                self::push( $issues, self::issue( 'placeholder_cta', 'warning', __( 'CTA has a placeholder target; verify manually', 'touchstone-infotech-contact-cta-auditor' ), substr( $link['label'], 0, 100 ) ) ); continue;
             }
             if ( '#' === $href[0] || preg_match( '/^(?:javascript|data|sms):/i', $href ) ) { ++$unchecked; continue; }
             $absolute = WP_Http::make_absolute_url( $href, $page_url );
@@ -128,16 +128,16 @@ final class TSLG_Scanner {
             $host = strtolower( wp_parse_url( $absolute, PHP_URL_HOST ) ?? '' );
             $home_host = strtolower( wp_parse_url( home_url( '/' ), PHP_URL_HOST ) ?? '' );
             if ( $host !== $home_host && preg_match( '/(?:^|[.-])(staging|stage|dev|test|localhost)(?:[.-]|$)|\.test$|\.local$/i', $host ) ) {
-                self::push( $issues, self::issue( 'staging_cta', 'warning', __( 'CTA appears to point to a staging or test host', 'leadguard-website-contact-cta-auditor' ), self::display_url( $absolute ) ) );
+                self::push( $issues, self::issue( 'staging_cta', 'warning', __( 'CTA appears to point to a staging or test host', 'touchstone-infotech-contact-cta-auditor' ), self::display_url( $absolute ) ) );
             }
             if ( ! self::same_origin( $absolute, home_url( '/' ) ) || ! self::allowed_probe( $absolute ) ) { ++$unchecked; continue; }
             if ( isset( $seen[ $absolute ] ) ) { continue; } $seen[ $absolute ] = true;
             if ( $probed >= self::MAX_PROBES ) { ++$unchecked; continue; }
             ++$probed; $status = call_user_func( $probe, $absolute );
-            if ( in_array( $status, array( 404, 410 ), true ) ) { self::push( $issues, self::issue( 'broken_cta', 'critical', __( 'Internal CTA returned HTTP 404 or 410', 'leadguard-website-contact-cta-auditor' ), self::display_url( $absolute ) ) ); }
+            if ( in_array( $status, array( 404, 410 ), true ) ) { self::push( $issues, self::issue( 'broken_cta', 'critical', __( 'Internal CTA returned HTTP 404 or 410', 'touchstone-infotech-contact-cta-auditor' ), self::display_url( $absolute ) ) ); }
             elseif ( $status < 200 || $status >= 300 ) { ++$unchecked; }
         }
-        if ( 0 === $valid && ! empty( $settings['missing'] ) ) { self::push( $issues, self::issue( 'missing_contact', 'warning', __( 'No valid phone, email or number-based WhatsApp link detected; review forms and other contact options', 'leadguard-website-contact-cta-auditor' ) ) ); }
+        if ( 0 === $valid && ! empty( $settings['missing'] ) ) { self::push( $issues, self::issue( 'missing_contact', 'warning', __( 'No valid phone, email or number-based WhatsApp link detected; review forms and other contact options', 'touchstone-infotech-contact-cta-auditor' ) ) ); }
         return array( 'issues' => array_values( $issues ), 'contacts' => $contacts, 'valid' => $valid, 'ctas' => $ctas, 'unchecked' => $unchecked, 'status' => 'ok' );
     }
 
@@ -176,18 +176,18 @@ final class TSLG_Scanner {
             if ( ! self::same_origin( $current, $base ) || ! self::allowed_probe( $current ) ) { break; }
         }
         if ( ! is_array( $response ) || 200 !== (int) wp_remote_retrieve_response_code( $response ) || false === stripos( (string) wp_remote_retrieve_header( $response, 'content-type' ), 'text/html' ) ) {
-            $result['issues'][] = self::issue( 'page_unavailable', 'info', __( 'Page could not be scanned as public HTML', 'leadguard-website-contact-cta-auditor' ) ); return $result;
+            $result['issues'][] = self::issue( 'page_unavailable', 'info', __( 'Page could not be scanned as public HTML', 'touchstone-infotech-contact-cta-auditor' ) ); return $result;
         }
         $html = wp_remote_retrieve_body( $response );
-        if ( '' === trim( $html ) ) { $result['issues'][] = self::issue( 'page_empty', 'info', __( 'Page returned empty HTML', 'leadguard-website-contact-cta-auditor' ) ); return $result; }
-        if ( strlen( $html ) > self::MAX_HTML ) { $result['issues'][] = self::issue( 'page_limit', 'info', __( 'Page exceeds the 2 MiB scan limit', 'leadguard-website-contact-cta-auditor' ) ); return $result; }
+        if ( '' === trim( $html ) ) { $result['issues'][] = self::issue( 'page_empty', 'info', __( 'Page returned empty HTML', 'touchstone-infotech-contact-cta-auditor' ) ); return $result; }
+        if ( strlen( $html ) > self::MAX_HTML ) { $result['issues'][] = self::issue( 'page_limit', 'info', __( 'Page exceeds the 2 MiB scan limit', 'touchstone-infotech-contact-cta-auditor' ) ); return $result; }
         list( $links, $limited ) = self::extract( $html );
         if ( $limited ) { $settings['missing'] = 0; }
         $result = self::analyze( $links, $current, $settings, static function ( $target ) {
             $r = wp_safe_remote_head( $target, array( 'timeout' => 1.5, 'redirection' => 0, 'limit_response_size' => 1024 ) );
             return is_wp_error( $r ) ? 0 : (int) wp_remote_retrieve_response_code( $r );
         } );
-        if ( $limited ) { $result['status'] = 'partial'; $result['issues'][] = self::issue( 'link_limit', 'info', __( 'Page exceeded the 4,000-link scan limit', 'leadguard-website-contact-cta-auditor' ) ); }
+        if ( $limited ) { $result['status'] = 'partial'; $result['issues'][] = self::issue( 'link_limit', 'info', __( 'Page exceeded the 4,000-link scan limit', 'touchstone-infotech-contact-cta-auditor' ) ); }
         return $result;
     }
 }

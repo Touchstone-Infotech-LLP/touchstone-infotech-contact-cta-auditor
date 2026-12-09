@@ -1,10 +1,8 @@
 *.zip
+*.log
 .env
-.env.*
 wp-config.php
-*.sql
-*.csv
-.DS_Store
+node_modules/
+vendor/
 __pycache__/
-/vendor/
-/node_modules/
+.DS_Store

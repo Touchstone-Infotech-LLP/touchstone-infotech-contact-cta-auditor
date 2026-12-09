@@ -1,7 +1,7 @@
 # Standalone SQLite predicate tests, not a WordPress/MySQL integration test.
 import sqlite3, re
 from pathlib import Path
-source = Path(__file__).resolve().parents[1] / 'leadguard-website-contact-cta-auditor/includes/class-tslg-jobs.php'
+source = Path(__file__).resolve().parents[1] / 'touchstone-infotech-contact-cta-auditor/includes/class-tslg-jobs.php'
 queries = re.findall(r'\$wpdb->prepare\( "(SELECT (?:\*|COUNT\(\*\)) FROM %i WHERE run_id=%d AND \(%d=1 OR .*?)",', source.read_text())
 assert len(queries) == 2
 conn = sqlite3.connect(':memory:')

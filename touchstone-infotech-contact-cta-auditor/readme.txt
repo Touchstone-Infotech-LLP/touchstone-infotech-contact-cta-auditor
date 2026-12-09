@@ -1,10 +1,10 @@
-=== LeadGuard - Website Contact & CTA Auditor ===
+=== Touchstone Infotech Contact & CTA Auditor ===
 Contributors: touchstone6788
 Tags: contact links, whatsapp, website audit, broken links, call to action
 Requires at least: 6.5
 Requires PHP: 7.4
 Tested up to: 7.1
-Stable tag: 1.0.3
+Stable tag: 1.0.4
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -12,7 +12,7 @@ Audit phone, email, WhatsApp and likely CTA links on public WordPress pages, wit
 
 == Description ==
 
-LeadGuard helps website owners find contact and call-to-action issues before they interfere with business enquiries. It audits public HTML returned by your own website, including server-rendered headers and footers. It does not change any website content.
+Contact & CTA Auditor helps website owners find contact and call-to-action issues before they interfere with business enquiries. It audits public HTML returned by your own website, including server-rendered headers and footers. It does not change any website content.
 
 = Features =
 
@@ -29,7 +29,7 @@ LeadGuard helps website owners find contact and call-to-action issues before the
 
 = How scanning works =
 
-LeadGuard fetches the public permalink of each eligible post, page or product on your site's origin using WordPress's safe HTTP API. It scans HTML anchors, including server-rendered navigation, header and footer links. It checks likely CTA destinations using safe same-origin HEAD requests, with no automatic redirects or action/query links other than simple numeric post permalinks. It does not request external destinations. The scanner attempts one page per worker invocation and can continue with WP-Cron when the admin page is closed.
+Contact & CTA Auditor fetches the public permalink of each eligible post, page or product on your site's origin using WordPress's safe HTTP API. It scans HTML anchors, including server-rendered navigation, header and footer links. It checks likely CTA destinations using safe same-origin HEAD requests, with no automatic redirects or action/query links other than simple numeric post permalinks. It does not request external destinations. The scanner attempts one page per worker invocation and can continue with WP-Cron when the admin page is closed.
 
 Scan rules work on HTML output rather than page-builder-specific storage. Gutenberg, Elementor, Divi, WPBakery and WooCommerce output is in scope when links are present in returned HTML. Specific builder versions and dynamic widgets require site-level compatibility testing.
 
@@ -51,8 +51,8 @@ Scan settings and reports are stored in the WordPress database. Reports may incl
 == Installation ==
 
 1. Upload the ZIP in Plugins > Add New > Upload Plugin, or install from the directory after approval.
-2. Activate LeadGuard.
-3. Open LeadGuard > Settings. Enter approved phone numbers, WhatsApp numbers and email addresses, one per line. Optionally configure report recipients and frequency. Save changes.
+2. Activate Contact & CTA Auditor.
+3. Open Contact & CTA Auditor > Settings. Enter approved phone numbers, WhatsApp numbers and email addresses, one per line. Optionally configure report recipients and frequency. Save changes.
 4. Open Overview and click Run website scan. Keep the page open for faster processing; WP-Cron can continue in the background.
 5. Review Page findings. Fix links in your page, shared header/footer template or page builder and scan again.
 
@@ -60,7 +60,7 @@ Scan settings and reports are stored in the WordPress database. Reports may incl
 
 = Will it fix my website automatically? =
 
-No. LeadGuard reports issues and provides page editing links. It never edits published content.
+No. Contact & CTA Auditor reports issues and provides page editing links. It never edits published content.
 
 = Does it work without approved contact details? =
 
@@ -79,6 +79,10 @@ For safety and resource control, the scanner checks only a bounded number of sam
 Use the WordPress.org support forum after publication, or email support@touchstoneinfotech.com.
 
 == Changelog ==
+
+= 1.0.4 =
+* Rename the plugin and translation domain to the Touchstone Infotech brand for directory review.
+* Preserve existing scan settings, reports and audit functionality.
 
 = 1.0.3 =
 * Add custom report recipients and a choice of new-issue or every-completed-scan report delivery.

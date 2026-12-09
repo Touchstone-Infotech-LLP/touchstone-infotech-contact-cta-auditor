@@ -6,9 +6,9 @@ function wp_parse_url($url,$part=-1) { return parse_url($url,$part); }
 function is_email($s) { return filter_var($s,FILTER_VALIDATE_EMAIL); }
 function home_url($path='/') { return 'https://example.com'.$path; }
 class WP_Http { public static function make_absolute_url($href,$base) { if (preg_match('~^[a-z]+:~i',$href)) return $href; if (strpos($href,'//')===0) return 'https:'.$href; if (strpos($href,'/')===0) return 'https://example.com'.$href; return rtrim(dirname($base),'/').'/'.$href; } }
-require __DIR__.'/../leadguard-website-contact-cta-auditor/includes/class-tslg-scanner.php';
-require __DIR__.'/../leadguard-website-contact-cta-auditor/includes/class-tslg-admin.php';
-require __DIR__.'/../leadguard-website-contact-cta-auditor/includes/class-tslg-jobs.php';
+require __DIR__.'/../touchstone-infotech-contact-cta-auditor/includes/class-tslg-scanner.php';
+require __DIR__.'/../touchstone-infotech-contact-cta-auditor/includes/class-tslg-admin.php';
+require __DIR__.'/../touchstone-infotech-contact-cta-auditor/includes/class-tslg-jobs.php';
 function wp_parse_args($args,$defaults) { return array_merge($defaults,$args); }
 function get_option($key,$default=false) { return $GLOBALS['test_options'][$key] ?? $default; }
 function add_settings_error(...$args) { $GLOBALS['test_errors'][]=$args; }

@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.0.4
+- Rename the plugin, slug and translation domain for directory review.
+- Retain the existing scanner, settings, reports and security controls.
+
 ## 1.0.3
 - Configurable report recipients and report timing.
 - Clickable critical and warning cards and severity-based filters.

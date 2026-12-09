@@ -1,18 +1,18 @@
 <?php
 /**
- * Plugin Name: LeadGuard - Website Contact & CTA Auditor
+ * Plugin Name: Touchstone Infotech Contact & CTA Auditor
  * Description: Audit public website contact links and calls to action, with weekly scans and local reports.
- * Version: 1.0.3
+ * Version: 1.0.4
  * Requires at least: 6.5
  * Requires PHP: 7.4
  * Author: Touchstone Infotech
  * Author URI: https://www.touchstoneinfotech.com/
  * License: GPL-2.0-or-later
  * License URI: https://www.gnu.org/licenses/gpl-2.0.html
- * Text Domain: leadguard-website-contact-cta-auditor
+ * Text Domain: touchstone-infotech-contact-cta-auditor
  */
 if ( ! defined( 'ABSPATH' ) ) { exit; }
-define( 'TSLG_VERSION', '1.0.3' );
+define( 'TSLG_VERSION', '1.0.4' );
 define( 'TSLG_FILE', __FILE__ );
 require_once __DIR__ . '/includes/class-tslg-scanner.php';
 require_once __DIR__ . '/includes/class-tslg-jobs.php';

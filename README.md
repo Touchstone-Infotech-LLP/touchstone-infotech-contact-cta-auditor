@@ -1,8 +1,8 @@
-# LeadGuard - Website Contact & CTA Auditor
+# Touchstone Infotech Contact & CTA Auditor
 
 A free, lightweight WordPress plugin by [Touchstone Infotech](https://www.touchstoneinfotech.com/) for auditing publicly rendered contact and call-to-action links.
 
-**Version 1.0.3 — submitted for WordPress.org review; not yet approved.**
+**Version 1.0.4 — renamed submission candidate; WordPress.org approval pending.**
 
 ## Features
 
@@ -14,19 +14,19 @@ A free, lightweight WordPress plugin by [Touchstone Infotech](https://www.touchs
 
 ## Installation
 
-Requires WordPress 6.5+ and PHP 7.4+. Package only the `leadguard-website-contact-cta-auditor/` directory as a ZIP and upload it via Plugins > Add New > Upload Plugin. Activate, configure approved contact details and run a scan. Back up before upgrades; do not uninstall an older copy just to upgrade.
+Requires WordPress 6.5+ and PHP 7.4+. Package only the `touchstone-infotech-contact-cta-auditor/` directory as a ZIP and upload it via Plugins > Add New > Upload Plugin. Activate, configure approved contact details and run a scan. Back up before upgrades. Finish active scans and deactivate the prior-name plugin before activating this one. Do not uninstall the old copy while retaining shared scan data; both versions use the same internal storage and hooks.
 
 ```sh
-zip -r leadguard-1.0.3.zip leadguard-website-contact-cta-auditor/
+zip -r touchstone-infotech-contact-cta-auditor-1.0.4.zip touchstone-infotech-contact-cta-auditor/
 ```
 
-The directory readme contains full installation, privacy and FAQ details. See [the plugin readme](leadguard-website-contact-cta-auditor/readme.txt).
+The directory readme contains full installation, privacy and FAQ details. See [the plugin readme](touchstone-infotech-contact-cta-auditor/readme.txt).
 
 ## Development and testing
 
 ```sh
-find leadguard-website-contact-cta-auditor -name '*.php' -exec php -l {} \;
-node --check leadguard-website-contact-cta-auditor/assets/admin.js
+find touchstone-infotech-contact-cta-auditor -name '*.php' -exec php -l {} \;
+node --check touchstone-infotech-contact-cta-auditor/assets/admin.js
 php tests/scanner-test.php
 python3 tests/sql-filter-test.py
 ```
@@ -39,4 +39,4 @@ The audit checks server-rendered HTML anchors and likely English-language CTAs, 
 
 ## Support and license
 
-Report ordinary bugs via Issues. Report suspected security vulnerabilities privately to support@touchstoneinfotech.com. Licensed GPL v2 or later; see [LICENSE.txt](leadguard-website-contact-cta-auditor/LICENSE.txt).
+Report ordinary bugs via Issues. Report suspected security vulnerabilities privately to support@touchstoneinfotech.com. Licensed GPL v2 or later; see [LICENSE.txt](touchstone-infotech-contact-cta-auditor/LICENSE.txt).
