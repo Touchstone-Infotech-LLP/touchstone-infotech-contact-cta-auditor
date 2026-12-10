@@ -2,7 +2,11 @@
 
 A free, lightweight WordPress plugin by [Touchstone Infotech](https://www.touchstoneinfotech.com/) for auditing publicly rendered contact and call-to-action links.
 
-**Version 1.0.5 — compatibility metadata submission candidate; WordPress.org approval pending.**
+**Version 1.0.5 — published on WordPress.org.**
+
+[Download from WordPress.org](https://wordpress.org/plugins/touchstone-infotech-contact-cta-auditor/) · [Screenshots](https://wordpress.org/plugins/touchstone-infotech-contact-cta-auditor/#screenshots) · [Support forum](https://wordpress.org/support/plugin/touchstone-infotech-contact-cta-auditor/)
+
+![WordPress Plugin Version](https://img.shields.io/wordpress/plugin/v/touchstone-infotech-contact-cta-auditor) ![License: GPL v2 or later](https://img.shields.io/badge/License-GPL%20v2%2B-blue) ![PHP 7.4+](https://img.shields.io/badge/PHP-7.4%2B-777BB3)
 
 ## Features
 
@@ -14,6 +18,10 @@ A free, lightweight WordPress plugin by [Touchstone Infotech](https://www.touchs
 
 ## Installation
 
+Install the official release from **Plugins > Add New Plugin** in WordPress. Search for **Touchstone Infotech Contact & CTA Auditor**, install and activate it. Alternatively, [download it from WordPress.org](https://wordpress.org/plugins/touchstone-infotech-contact-cta-auditor/).
+
+For a manual build from this repository:
+
 Requires WordPress 6.5+ and PHP 7.4+. Package only the `touchstone-infotech-contact-cta-auditor/` directory as a ZIP and upload it via Plugins > Add New > Upload Plugin. Activate, configure approved contact details and run a scan. Back up before upgrades. Finish active scans and deactivate the prior-name plugin before activating this one. Do not uninstall the old copy while retaining shared scan data; both versions use the same internal storage and hooks.
 
 ```sh
@@ -21,6 +29,10 @@ zip -r touchstone-infotech-contact-cta-auditor-1.0.5.zip touchstone-infotech-con
 ```
 
 The directory readme contains full installation, privacy and FAQ details. See [the plugin readme](touchstone-infotech-contact-cta-auditor/readme.txt).
+
+## Screenshots
+
+View the four published plugin screenshots in the [WordPress.org listing](https://wordpress.org/plugins/touchstone-infotech-contact-cta-auditor/#screenshots): dashboard, detailed audit findings, approved contact settings and scan history.
 
 ## Development and testing
 
