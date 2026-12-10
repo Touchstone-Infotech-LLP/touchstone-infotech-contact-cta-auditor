@@ -1,6 +1,6 @@
 === Touchstone Infotech Contact & CTA Auditor ===
 Contributors: touchstone6788
-Tags: contact links, whatsapp, website audit, broken links, call to action
+Tags: broken links, website audit, contact links, whatsapp, seo
 Requires at least: 6.5
 Requires PHP: 7.4
 Tested up to: 7.2
@@ -8,11 +8,15 @@ Stable tag: 1.0.5
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Audit phone, email, WhatsApp and likely CTA links on public WordPress pages, with weekly scans, email alerts and CSV reports.
+Find broken contact links, invalid phone numbers, WhatsApp links and CTA issues with automated website scans, email alerts and audit reports.
 
 == Description ==
 
 Contact & CTA Auditor helps website owners find contact and call-to-action issues before they interfere with business enquiries. It audits public HTML returned by your own website, including server-rendered headers and footers. It does not change any website content.
+
+= About the Developer =
+
+Developed and maintained by [Touchstone Infotech](https://www.touchstoneinfotech.com/).
 
 = Features =
 
@@ -77,6 +81,13 @@ For safety and resource control, the scanner checks only a bounded number of sam
 = How can I get help? =
 
 Use the WordPress.org support forum after publication, or email support@touchstoneinfotech.com.
+
+== Screenshots ==
+
+1. Website contact health dashboard showing scan results, critical issues and warnings.
+2. Detailed audit findings with severity filters and page-level issue reporting.
+3. Configure approved phone numbers, email addresses and WhatsApp contact details.
+4. Review previous scan results and website contact health history.
 
 == Changelog ==
 
